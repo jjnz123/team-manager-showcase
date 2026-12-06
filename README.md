@@ -17,7 +17,25 @@ A third small surface, **Team Manager Surveys**, serves public and invite-code s
 
 ## Screenshots
 
-Signed-in screens are not shown here. They were deliberately left out so that no member or child data could appear in a public-facing showcase. The images below are public pages captured from the staging environment, which holds fake data only.
+All screenshots are captured from the **staging** environment, which holds made-up demo data only. Every name, team and figure below is fake and belongs to a QA test account; no real member or child data appears anywhere in this repository.
+
+### Signed-in club app (committee view)
+
+Captured at desktop width (1440 px) while signed in as a staging QA committee account.
+
+![Club app dashboard](screenshots/05-dashboard.png)
+
+**Dashboard.** The committee's home screen: season-scoped counts for members, teams, players on teams and coaches, an AI assistant with suggested questions, season details, this month's email delivery stats and a financial summary, with quick actions into each area.
+
+![All teams grouped by grade](screenshots/06-all-teams.png)
+
+**All teams.** Every team for the season, grouped by grade, with coach, player count against target, registered vs placeholder players, staff count and a "short of players" warning where a squad needs attention.
+
+![Team suggestions for unassigned players](screenshots/07-team-suggestions.png)
+
+**Team suggestions.** Unassigned players matched to a suggested team by grade, wanted grade and age, with other fitting options and capacity shown alongside, so the committee can assign players in one click.
+
+### Public pages
 
 | | |
 |---|---|
@@ -201,6 +219,6 @@ Work is released as versioned GitHub Releases with plain-language release notes.
 
 ## About this repository
 
-This is a read-only showcase. It holds this README and a few public screenshots only.
+This is a read-only showcase. It holds this README and a few screenshots from the staging environment (made-up demo data only).
 
 © Joel Johnson. All rights reserved.
