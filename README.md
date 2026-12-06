@@ -1,8 +1,10 @@
-# Team Manager — Tawa Rugby Juniors
+# Team Manager — club management for community sport
 
 > **Showcase repository.** This repo describes the product and how it is built. It contains no application source code, no member data and no secrets. The product codebase itself is private.
 
-Team Manager is the operations platform for **Tawa Rugby Football Club's junior section** in Wellington, New Zealand. It replaces a season's worth of spreadsheets with one place where the volunteer **committee** runs registrations, teams, kit, communications and reporting, and where **coaches and team managers** get exactly what they need on match day from their phones.
+Team Manager is a club management platform for **community club sport**: rugby, football, softball, baseball, netball and any other sport run by volunteers around seasons, teams, coaches and families. It replaces a season's worth of spreadsheets with one place where the volunteer **committee** runs registrations, teams, kit, communications and reporting, and where **coaches and team managers** get exactly what they need on match day from their phones.
+
+The first club using it is **Tawa Rugby Football Club's junior section** in Wellington, New Zealand. The core model (club, seasons, members, teams, grades, coaches, comms, shop orders and reports) is not tied to one sport. The parts that are sport-specific today are named as such below: registration import currently reads the **Rugby Xplorer** CSV export, and grades and reports use the rugby club's grade names (Tackle, Rippa, Nursery).
 
 It has two front doors:
 
@@ -13,19 +15,32 @@ It has two front doors:
 
 A third small surface, **Team Manager Surveys**, serves public and invite-code surveys to parents, players and volunteers.
 
+## Features at a glance
+
+- **Members and registrations** — import a registration export, de-duplicate members, verify, assign, and keep cross-season history.
+- **Teams** — rosters by grade, placeholder players, smart team suggestions, shirt allocation, printable rosters and team mail lists.
+- **Season rollover** — build next season's teams from last season's squads, with a return survey and a publish step.
+- **Email campaigns** — branded email to teams, grades, roles or the whole club, with preview, test-send, audiences, stats and one-click unsubscribe.
+- **SMS** — bulk text with cost estimates and STOP opt-out handling.
+- **Surveys** — a survey builder with invite codes, audiences, results and CSV export.
+- **Coach portal** — a phone-first portal for coaches and team managers: squad, match reports, first aid, incidents and club documents.
+- **Shop** — club shop orders synced and matched to families, with pick-up tracking.
+- **Reports** — team sizes, financials, AGM pack, leavers, prize giving packs and report history.
+- **AI help** — a dashboard assistant over live club summaries, wording help for email and SMS, and a documentation assistant.
+
 ---
 
 ## Screenshots
 
-All screenshots are captured from the **staging** environment, which holds made-up demo data only. Every name, team and figure below is fake and belongs to a QA test account; no real member or child data appears anywhere in this repository.
+All screenshots are captured from the **staging** environment, which holds made-up demo data only. Every name, team and figure below is fake and belongs to a QA test account; no real member or child data appears anywhere in this repository. Signed-in screens are captured at desktop width (1440 px).
 
-### Signed-in club app (committee view)
-
-Captured at desktop width (1440 px) while signed in as a staging QA committee account.
+### Dashboard
 
 ![Club app dashboard](screenshots/05-dashboard.png)
 
 **Dashboard.** The committee's home screen: season-scoped counts for members, teams, players on teams and coaches, an AI assistant with suggested questions, season details, this month's email delivery stats and a financial summary, with quick actions into each area.
+
+### Teams
 
 ![All teams grouped by grade](screenshots/06-all-teams.png)
 
@@ -34,6 +49,34 @@ Captured at desktop width (1440 px) while signed in as a staging QA committee ac
 ![Team suggestions for unassigned players](screenshots/07-team-suggestions.png)
 
 **Team suggestions.** Unassigned players matched to a suggested team by grade, wanted grade and age, with other fitting options and capacity shown alongside, so the committee can assign players in one click.
+
+### Season rollover
+
+![Prepare next season](screenshots/12-next-season.png)
+
+**Prepare next season.** The committee picks a source and target season and builds a draft of next season's teams from last season's squads. A step-by-step process overview sits alongside: check the grade matrix, generate the draft, review exceptions, send the return survey, review answers, then publish.
+
+### Email
+
+![Email composer with the audience picker open](screenshots/08-email-audience.png)
+
+**Email composer and audience picker.** The committee writes a campaign and picks who gets it: whole groups (all coaches and team managers, all members, committee, shop orders not picked up), year groups, or specific teams. The recipient count updates live, duplicates are counted once, and unsubscribed addresses are always excluded. On staging, sending is stubbed so nothing is delivered.
+
+![Branded email preview](screenshots/09-email-preview.png)
+
+**Email preview.** Before sending, the committee sees the branded email exactly as one real recipient would, can switch to preview as someone else, and can send a test to themselves. Every email carries a plain explanation of why it was received and a one-click unsubscribe link.
+
+### Surveys
+
+![Survey builder](screenshots/10-survey-builder.png)
+
+**Survey builder.** Create a survey with a title, description and questions of different types, add page breaks for multi-step forms, preview it, and set access and audience in survey settings. Responses, history and uploaded files live in the same editor.
+
+### Coach portal
+
+![Coach portal home](screenshots/11-coach-portal-home.png)
+
+**Coach portal home.** A coach's view of their own team: write this week's match report, see club dates set by the committee, and read and agree to committee documents such as the code of conduct.
 
 ### Public pages
 
@@ -44,7 +87,7 @@ Captured at desktop width (1440 px) while signed in as a staging QA committee ac
 
 ![Team Manager about page hero](screenshots/03-about-hero.png)
 
-**About page.** The product's public description: Rugby Xplorer registrations, club shop orders matched to families, and one place for teams, kit pick-ups, comms and reports.
+**About page.** The product's public description for the first club: registrations, club shop orders matched to families, and one place for teams, kit pick-ups, comms and reports.
 
 ![Team Manager Surveys landing page](screenshots/04-survey-landing.png)
 
@@ -57,17 +100,17 @@ Captured at desktop width (1440 px) while signed in as a staging QA committee ac
 ### Club app (committee and administrators)
 
 - **Dashboard** — season-scoped counts, charts and shortcuts, plus "orders to pick up". An optional AI assistant answers "how many…" questions from live club summaries.
-- **Registrations and members** — import the national **Rugby Xplorer** registration CSV; members are de-duplicated by NZ Rugby ID. Searchable, filterable registration list with member profiles, cross-season history, linked shop orders and an import preview step. Committee can restrict which seasons are visible.
-- **Teams** — rosters for Tackle, Rippa and Nursery grades, placeholders for players not yet registered, smart **team suggestions** (age, grade, preference, availability), nursery **shirt allocation**, printable PDF rosters and per-team mail lists.
-- **Season rollover** — a return survey asks families about next season, proposals are built per player, the committee locks and publishes next season's teams, and the next Rugby Xplorer import automatically marks matching proposals as Secured or Held with a reason.
-- **Staff** — coaches and team managers on rosters, reconciled against Rugby Xplorer role flags.
+- **Registrations and members** — import the national registration CSV (today, **Rugby Xplorer** for the rugby club); members are de-duplicated by their national registration ID. Searchable, filterable registration list with member profiles, cross-season history, linked shop orders and an import preview step. Committee can restrict which seasons are visible.
+- **Teams** — rosters by grade (for the rugby club: Tackle, Rippa and Nursery), placeholders for players not yet registered, smart **team suggestions** (age, grade, preference, availability), **shirt allocation**, printable PDF rosters and per-team mail lists.
+- **Season rollover** — a return survey asks families about next season, proposals are built per player, the committee locks and publishes next season's teams, and the next registration import automatically marks matching proposals as Secured or Held with a reason.
+- **Staff** — coaches and team managers on rosters, reconciled against the registration system's role flags.
 - **Comms**
   - **Email** — branded bulk email to teams, grades, roles or the whole club, with committee CC, approved sender identities, preview-before-send and AI help with formatting.
-  - **Email campaigns** — saved campaigns with member merge fields, preview as a real recipient, test-send to yourself, filtered audiences, aggregate open / click / unsubscribe stats, and a one-click unsubscribe on every email backed by a single club-wide suppression list.
+  - **Email campaigns** — saved campaigns and templates with member merge fields, preview as a real recipient, test-send to yourself, filtered audiences, aggregate open / click / unsubscribe stats, and a one-click unsubscribe on every email backed by a single club-wide suppression list.
   - **SMS** — bulk text with cost estimates, send history, AI-suggested wording and STOP opt-out handling.
   - **Surveys** — create, publish, close and reopen surveys; per-person invite codes; public, invite-code or email-code access; audiences by members, teams, coaches or committee; response reporting and CSV export.
-  - **QR codes and short links** — a QR designer with PNG export and saved history, plus tracked short links.
-- **Shop** — club shop (**Shopify**) orders and inventory sync automatically and are matched to families. One tap at training marks an order picked up. Rugby Xplorer gear lines are tracked alongside.
+  - **QR codes** — a QR designer with PNG export and saved history.
+- **Shop** — club shop (**Shopify**) orders and inventory sync automatically and are matched to families. One tap at training marks an order picked up. Gear bought through the registration system is tracked alongside.
 - **Reports** — team sizes, products by team, financials with drill-down, free vs paid registrations, an **AGM pack**, report history, a leavers report with email lists, and **Prize Giving** packs (team posters, gear-return checklist, medal list). Exports respect the on-screen filters and never include medical or emergency-contact fields.
 - **Portal management** — approve coach portal accounts and assign teams, review match reports, manage club dates, junior convenor contacts and committee documents, and work through **incidents** reported from the coach portal (including preparing the regional union's complaint form for eligible incident types).
 - **Helpful docs** — club policies and handbook links.
@@ -140,7 +183,7 @@ flowchart LR
 
     subgraph External services
         G[Google Workspace OAuth]
-        RX[Rugby Xplorer CSV]
+        RX[Registration CSV<br/>Rugby Xplorer today]
         SH[Shopify]
         SM[SMTP2GO email]
         EZ[Ezitxt SMS]
@@ -187,12 +230,26 @@ flowchart TB
 ```
 
 - **Engineering Team Lead** breaks work into small tasks and hands them to the specialist bots: **Frontend, Backend, Design, DevOps, QA, Security**, and **Risk and Compliance**.
-- **All code is written through T3 Code threads** (Claude Code and Grok Build) running on the **dev-linux** environment. Agents build; humans and bots gate.
-- Every change goes on its own branch as a review-only pull request. Agents never push to `main`, never merge and never deploy.
+- **All code is written through T3 Code threads** (Claude Code and Grok Build). Agents build; humans and bots gate.
+- Every change goes on its own branch as a review-only pull request. Agents never push to the product's `main`, never merge and never deploy.
+
+### Planned and run on a GitHub Projects board
+
+![Team Manager GitHub Projects board](screenshots/00-project-board.png)
+
+**The project board.** Every piece of work, from a design idea to a production release, is a card on a **GitHub Projects** kanban board. Cards move right as agents pick up and finish work, and each column is a gate the card has to pass before it moves right.
+
+| Column | What happens there |
+|---|---|
+| **Backlog** | Ideas, follow-ups and bugs waiting to be planned. |
+| **In Design** | The Design bot works out the screens and flow, checked at phone, tablet and desktop widths. UI work cannot start building without design sign-off. |
+| **In Build** | A T3 Code thread (Claude Code or Grok Build) builds the change on its own branch and opens a review-only pull request. |
+| **In Review (R&C/Security)** | Risk and Compliance rates the change, the Security bot reviews anything touching auth, data, secrets or infrastructure, and CI must be green. |
+| **Ready for Staging** | Approved and merged, waiting for the next staging deploy. |
+| **On Staging** | Deployed to staging and tested by the QA bot on fake data. |
+| **Awaiting** (production approval) → **Prod** | Joel reviews what is on staging and approves the production deploy. Only then does the change ship. |
 
 ### Gates
-
-Every piece of work is tracked on a **GitHub Project board**, and moves through these gates before it can ship:
 
 ```mermaid
 flowchart LR
@@ -219,6 +276,6 @@ Work is released as versioned GitHub Releases with plain-language release notes.
 
 ## About this repository
 
-This is a read-only showcase. It holds this README and a few screenshots from the staging environment (made-up demo data only).
+This is a read-only showcase. It holds this README, screenshots from the staging environment (made-up demo data only) and a snapshot of the project board.
 
 © Joel Johnson. All rights reserved.
